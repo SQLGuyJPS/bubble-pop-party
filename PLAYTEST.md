@@ -34,6 +34,8 @@ voice).
 - [ ] Play a few minutes, popping right and wrong bubbles: your voice and the computer voice stay about as loud as
   each other the whole time, and the pops still play.
 - [ ] The same on the iPhone. Note: the game's sounds now play even with the silent switch on.
+- [ ] Play some music from another app, then open the game and tap **Play**: the music pauses (expected), and the
+  game's sounds and voice play normally.
 - [ ] On the iPhone, record a clip on the Recordings screen, then go back to the game: everything still plays at
   full volume.
 

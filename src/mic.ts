@@ -35,9 +35,10 @@ function audioSession(): AudioSessionLike | null {
   try { return (navigator as unknown as { audioSession?: AudioSessionLike }).audioSession ?? null; } catch { return null; }
 }
 
-/* The game tells the device it is "playing" (not background sound) from the start, and again at every tap. With the default ("auto"),
-   iOS treats the game's sounds and your recordings as background sound, and the computer voice turns them down
-   while it speaks and for a while after: a recording straight after a computer-voice cheer was nearly silent.
+/* The game tells the device it is "playing" (not background sound): at page load, and again whenever a tap wakes the
+   sound (Play, the sound button, the parent area, the Recordings screen, a bubble tap while the sound is asleep).
+   With the default ("auto"), iOS treats the game's sounds and your recordings as background sound, and the
+   computer voice turns them down while it speaks and for a while after: a recording straight after a computer-voice cheer was nearly silent.
    Never while the microphone is open: recording needs "play-and-record". */
 export function sessionForPlaying(): void {
   if (mic.phase !== 'idle') return;
