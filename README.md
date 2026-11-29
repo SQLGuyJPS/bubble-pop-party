@@ -143,6 +143,11 @@ already in your voice.
 - **"There's no room to save this recording."** The device is full. Save a backup file, then free up some space.
 - **"Recording stopped. Try again."** A call, Siri or switching apps stopped the take. Your old recording is kept.
 - The Recordings screen goes back to the game by itself after 3 minutes without a tap.
+- **Your voice is very quiet right after the computer voice.** This happened when some letters had your recording
+  and others used the computer voice. The game now tells the iPad and iPhone that it is playing sound, not
+  background sound, so the computer voice can't turn your recordings down. One side effect: on the iPhone the
+  game's sounds now play even with silent mode on. Use the 🔊 button in the game to turn the sound off. Also,
+  music playing from another app pauses when the game starts.
 
 The other way to use your own voice, files in the `audio/` folder published with the game, is in
 **[AUDIO-GUIDE.md](AUDIO-GUIDE.md)**.

@@ -139,4 +139,34 @@ export default async function () {
     expect(env2.bpp.audioRebuilds() === 2 && env2.webaudio.last.state === 'running', 'an "interrupted" sound system should be replaced at the next tap');
     report('the sound comes back after the file picker or when stuck', before);
   }
+
+  // ---------- the game's sound counts as "playing", so the computer voice can't turn your recordings down ----------
+  {
+    const before = stats.failures;
+    // a mix of your recordings and the computer voice (A has a recording, B doesn't)
+    const env = opened({ idb: deviceWith(recorded(['prompt:A', 'cheer:A', 'that:A'])), mic: {} });
+    expect(env.mic.session.type === 'playback', `once the page has loaded the audio session should be "playback", not "${env.mic.session.type}"`);
+    await flush(20);
+    env.bpp.play();
+    expect(env.mic.session.type === 'playback', `after Play the audio session should be "playback", not "${env.mic.session.type}"`);
+    // something else set it back (another page, the system): the next tap sets it again
+    env.mic.session.type = 'auto';
+    env.bpp.unlockAudio();
+    expect(env.mic.session.type === 'playback', 'a tap should set the audio session back to "playback"');
+    // while the microphone is open, a tap leaves "play-and-record" alone
+    const t = env.bpp.mic.start();
+    await tick(env, 500);
+    env.bpp.unlockAudio();
+    expect(env.mic.session.type === 'play-and-record', `a tap while recording changed the audio session to "${env.mic.session.type}"`);
+    env.bpp.mic.stop();
+    await tick(env, 500);
+    expect(t.result && env.mic.session.type === 'playback', 'after the take the audio session should be "playback" again');
+    // no navigator.audioSession (older iPads, other browsers): the game still plays
+    const env2 = opened({ idb: deviceWith({}), mic: { session: false } });
+    await flush(10);
+    env2.bpp.play();
+    await tick(env2, 100);
+    expect(env2.bpp.state().running && env2.speech.spoken === 1, 'without an audio session the game should still start and speak');
+    report('the game\'s sound counts as "playing" from the start', before);
+  }
 }
