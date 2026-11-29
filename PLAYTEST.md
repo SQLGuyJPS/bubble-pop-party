@@ -24,6 +24,19 @@ After any merge, before the pull request's own list:
 - [ ] Turn on Airplane Mode, close the game and open it again: it still plays, with sound.
 - [ ] Settings still open through the gate (hold 3 seconds, then the sum), and your saved settings are still there.
 
+## Your voice at full volume after the computer voice
+
+Set up a mix: in Settings, choose some letters that have your recording and some that don't (they use the computer
+voice).
+
+- [ ] On the iPad, pop a letter with **no** recording: the computer voice cheers. If the next question is a letter
+  **with** your recording, your voice is as loud as the computer voice was, not quiet.
+- [ ] Play a few minutes, popping right and wrong bubbles: your voice and the computer voice stay about as loud as
+  each other the whole time, and the pops still play.
+- [ ] The same on the iPhone. Note: the game's sounds now play even with the silent switch on.
+- [ ] On the iPhone, record a clip on the Recordings screen, then go back to the game: everything still plays at
+  full volume.
+
 ## Pull request #13: A shorter pause before the question
 
 - [ ] Pop the right bubble: after the cheer there's a short pause (now 0.4 seconds) before "Can you find …". It feels

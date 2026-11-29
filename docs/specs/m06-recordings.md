@@ -213,6 +213,11 @@ export function clipByFile(file: string): Clip | undefined;
   the app is closed; on an iPhone this means the game's sounds also play with silent mode on, which is fine for the
   parent's recording session. Where `navigator.audioSession` is missing, recording still works without it.
   Without this step (tests A, B and D) the game's sounds came back **quieter** after a take.
+- **`'playback'` from the start (playtest fix):** the game also sets `navigator.audioSession.type` to `'playback'`
+  at page load and at every tap (never while the microphone is open). Left at `'auto'`, the iPad treated the game's
+  Web Audio as background sound, and the computer voice turned it down: a recording played straight after a
+  computer-voice cheer was nearly inaudible. This also means the game's sounds play with silent mode on, on the
+  iPhone too, from the start.
 - The microphone stream is **not** connected to the game's audio context. **No level meter and no stopping on
   silence** (Q7): test D was quieter afterwards, and the meter was never tried together with the audio session.
   Recording stops with the Stop button or at 6 seconds, counted from when the recorder has started (after the

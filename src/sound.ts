@@ -3,6 +3,7 @@
 import { clipByName, clipsFor } from './clips';
 import { els } from './dom';
 import { mixToMono, render } from './level';
+import { sessionForPlaying } from './mic';
 import { AUDIO_OVERRIDES, own } from './recordings';
 import { say, stopSpeech } from './speech';
 import { state } from './state';
@@ -162,6 +163,7 @@ function dropStaleContext(): void {
 export function ensureAudio(early?: boolean): void {
   try {
     if (!early) dropStaleContext();
+    sessionForPlaying();   // before the context starts, so iOS doesn't treat the game's sound as background sound
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
