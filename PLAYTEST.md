@@ -24,7 +24,7 @@ After any merge, before the pull request's own list:
 - [ ] Turn on Airplane Mode, close the game and open it again: it still plays, with sound.
 - [ ] Settings still open through the gate (hold 3 seconds, then the sum), and your saved settings are still there.
 
-## Your voice at full volume after the computer voice
+## Pull request #14: Your voice at full volume after the computer voice
 
 Set up a mix: in Settings, choose some letters that have your recording and some that don't (they use the computer
 voice).
